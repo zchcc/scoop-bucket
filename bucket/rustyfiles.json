@@ -1,17 +1,17 @@
 {
-    "version": "1.1.4",
+    "version": "1.2.2",
     "description": "Fast file manager for Windows with tabs, dual panes, archives opened as folders and Quick Look-style previews.",
     "homepage": "https://rustyfiles.com",
     "license": "MIT",
     "notes": "Portable build: settings, layouts, the file index and the shell guard's state live in the persisted data folder instead of %APPDATA%\\rustyfiles. The app updates itself in place (Velopack), so its files can be newer than the version Scoop installed. Turning on start with Windows, the Open/Save dialogs or Settings > Advanced > Set as default file manager writes HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run and HKCU\\Software\\Classes\\CLSID keys that scoop uninstall does not remove.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.1.4/rustyfiles-win-Portable.zip",
-            "hash": "5f3cc9aec3143c53d5ba024ab0007dd2094a1430b746dcc60857d61838912e19"
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.2/rustyfiles-win-Portable.zip",
+            "hash": "712cb569a2acb63660fe49b4ccf4b6dcffb14174b0bc92ea2c56c2ee91f311f7"
         },
         "arm64": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.1.4/rustyfiles-win-arm64-Portable.zip",
-            "hash": "27874073edc4a4d89c8c0e11c69a75b44a4ec9ab181a8ddd0ddbc738f5b3dbf9"
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.2.2/rustyfiles-win-arm64-Portable.zip",
+            "hash": "18a0f62ed661528a5ec7c8ea993abab744c9f0d4987b7b6ae34df49e38cbbad0"
         }
     },
     "bin": "current\\rustyfiles.exe",
