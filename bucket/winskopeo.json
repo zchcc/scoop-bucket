@@ -1,0 +1,16 @@
+{
+    "version": "1.25.2",
+    "description": "Command line utility for various operations on container images and image registries (Windows build of Skopeo)",
+    "homepage": "https://github.com/passcod/winskopeo",
+    "license": "Unknown",
+    "url": "https://github.com/passcod/winskopeo/releases/download/v1.25.2/skopeo.exe",
+    "hash": "c6f22b0415a206c65c3cc941dcfb750989264ab5cd74ca7207475804ef133168",
+    "bin": "skopeo.exe",
+    "notes": "The release is a single standalone x86-64 executable, so Scoop installs the same file on every architecture. It is built without GPGme, so signature operations (standalone-sign, standalone-verify) do not work. Registry credentials written by 'skopeo login' go to %USERPROFILE%\\.config\\containers\\auth.json, with %USERPROFILE%\\.docker\\config.json as fallback and %USERPROFILE%\\.local\\share\\containers\\sigstore for signatures; all three are outside the Scoop directory and survive 'scoop uninstall'.",
+    "checkver": {
+        "github": "https://github.com/passcod/winskopeo"
+    },
+    "autoupdate": {
+        "url": "https://github.com/passcod/winskopeo/releases/download/v$version/skopeo.exe"
+    }
+}
