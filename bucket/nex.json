@@ -1,0 +1,37 @@
+{
+    "version": "0.1.2",
+    "description": "Cross-platform terminal with persistent sessions, tabs and splits, a command palette, and Ghostty's terminal engine inside",
+    "homepage": "https://huacnlee.github.io/nex/",
+    "license": "Unknown",
+    "notes": [
+        "Settings and update downloads live in %APPDATA%\\com.huacnlee.nex, plugin files in %APPDATA%\\nex, and the session server's state (server.json, shell.json) in %LOCALAPPDATA%\\nex (overridable with NEX_HOME); scoop uninstall removes none of them.",
+        "Nex updates itself in place: the in-app updater replaces files in the Scoop app directory and stages new versions in %SCOOP%\\apps\\nex\\.nsh-updater-* beside the version directory, which scoop uninstall does not remove."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/huacnlee/nex/releases/download/v0.1.2/Nex-0.1.2-windows-x86_64.zip",
+            "hash": "d232755f9ae0ac9141ceb0153aac28e92f9952fa03f3057f84b443b8ec6cf196",
+            "extract_dir": "Nex"
+        }
+    },
+    "bin": [
+        "Nex.exe",
+        "nexd.exe"
+    ],
+    "shortcuts": [
+        [
+            "Nex.exe",
+            "Nex"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/huacnlee/nex"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/huacnlee/nex/releases/download/v$version/Nex-$version-windows-x86_64.zip"
+            }
+        }
+    }
+}
