@@ -1,5 +1,5 @@
 {
-    "version": "0.2.2",
+    "version": "0.2.3",
     "description": "Cross-platform terminal with persistent sessions, tabs and splits, a command palette, and Ghostty's terminal engine inside",
     "homepage": "https://huacnlee.github.io/nex/",
     "license": "Unknown",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/huacnlee/nex/releases/download/v0.2.2/Nex-0.2.2-windows-x86_64.zip",
-            "hash": "90201ece27b76a77cf9f8c944c4ac3001b0978506502e050adac558dbbf8702e",
+            "url": "https://github.com/huacnlee/nex/releases/download/v0.2.3/Nex-0.2.3-windows-x86_64.zip",
+            "hash": "cd1bfccd3894a002613aaeb63e9d53d913dee9a0673bc9e460c94d3984b51617",
             "extract_dir": "Nex"
         }
     },
