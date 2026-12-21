@@ -1,12 +1,12 @@
 {
-    "version": "0.25.0",
+    "version": "0.25.1",
     "description": "Local-first desktop workspace for AI coding agents, pairing an Electron shell with a Rust host core, a bundled agent runtime and installable plugins",
     "homepage": "https://pi-docs.aiuo.net",
     "license": "LGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/vastsa/PI-Desktop/releases/download/v0.25.0/PI-Desktop-Portable-0.25.0.exe#/dl.7z",
-            "hash": "d3f6bca49773921814ffb6b606474e37d123a5bc9b2d9af12c25dae4e6b262a8"
+            "url": "https://github.com/vastsa/PI-Desktop/releases/download/v0.25.1/PI-Desktop-Portable-0.25.1.exe#/dl.7z",
+            "hash": "ca23b7b5b48828889d7ff1e823ccdee20fd748f67c87e5057f5440cc20144ce8"
         }
     },
     "pre_install": [
