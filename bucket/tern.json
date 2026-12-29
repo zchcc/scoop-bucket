@@ -1,5 +1,5 @@
 {
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "Native Rust terminal workspace with persistent sessions, tabs and splits, built-in blocks and agent chats, without a web view or bundled Chromium",
     "homepage": "https://stencil.so/tern",
     "license": "MIT",
@@ -9,12 +9,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://build.stencil.so/d/tern/20261228-030442-d6485d8/Tern-1.0.6-windows-x86_64.zip",
-            "hash": "1c509f1a3b5020e001b197c7581ad988faa2a2964a81a362480b200dd21d43ea"
+            "url": "https://build.stencil.so/d/tern/20261229-042324-e66a2e0/Tern-1.0.7-windows-x86_64.zip",
+            "hash": "3db22e4d8a0665260dad51cddb53e2653628711e4ced9878923e19f7c9246d04"
         },
         "arm64": {
-            "url": "https://build.stencil.so/d/tern/20261228-030442-d6485d8/Tern-1.0.6-windows-arm64.zip",
-            "hash": "6c4088f4fdfbcea82faeffdf2060d95c108db7e61baa8aac056c207da763bbf2"
+            "url": "https://build.stencil.so/d/tern/20261229-042324-e66a2e0/Tern-1.0.7-windows-arm64.zip",
+            "hash": "4cfa7da5a38505d0e661fffac6a0468c3a9522227ed710bfbecc413e0d4214bc"
         }
     },
     "extract_dir": "tern",
