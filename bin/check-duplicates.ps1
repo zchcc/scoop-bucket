@@ -1,32 +1,34 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    检查本仓库 bucket 中已被 Scoop 官方 bucket（Main/Extras）收录的清单。
+    Checks this bucket for manifests already included in official Scoop buckets (Main/Extras).
 
 .DESCRIPTION
-    按“上游是同一个产物”判定重复，而不是只看清单名：
-    从 `url`、`architecture.*.url`、`autoupdate` 和 `checkver` 里提取 github.com/<owner>/<repo>，
-    与官方清单的仓库集合比对。
+    Duplicates are matched by upstream repository, not just by manifest name:
+    extracts github.com/<owner>/<repo> from `url`, `architecture.*.url`, `autoupdate`,
+    and `checkver`, then compares them with the official manifest repositories.
 
-    - 仓库相同且清单名相同：判定为重复，删除本地清单。
-    - 仓库相同但清单名不同：可能是改名后的重复项，只在报告里列出，不删除。
+    - Same repository and same manifest name: treated as a duplicate and deleted locally.
+    - Same repository but different manifest name: reported as a candidate only, not deleted.
 
-    脚本同时生成一份 Markdown 正文（-BodyFile），供工作流创建 PR 使用。
+    Also writes a Markdown body (-BodyFile) for the workflow pull request.
+    Keep this file ASCII-only and UTF-8 without BOM: Scoop CI parses .ps1 files with
+    Windows PowerShell 5.1 default encoding and rejects a UTF-8 BOM.
 
 .PARAMETER BucketPath
-    仓库根目录，默认是脚本所在目录的上一级。
+    Bucket repository root. Defaults to the parent directory of this script's folder.
 
 .PARAMETER OfficialPath
-    官方 bucket 的克隆目录，其下应有 Main 和 Extras 两个子目录。
+    Directory containing cloned official buckets (Main and Extras subdirectories).
 
 .PARAMETER BodyFile
-    PR 正文输出路径。
+    Output path for the pull request body.
 
 .PARAMETER SummaryFile
-    GitHub Actions 的步骤摘要文件，默认取 $env:GITHUB_STEP_SUMMARY，留空则不写。
+    GitHub Actions step summary file. Defaults to $env:GITHUB_STEP_SUMMARY; skipped if empty.
 
 .PARAMETER DryRun
-    只报告，不删除清单。
+    Report only; do not delete manifests.
 
 .EXAMPLE
     ./bin/check-duplicates.ps1 -OfficialPath ../official -DryRun
@@ -46,7 +48,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Windows 控制台默认代码页会把中文日志写成乱码，显式切到 UTF-8；没有控制台时忽略
+# Ensure UTF-8 console output when a console is attached
 try { [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false) } catch { }
 
 function Get-ManifestUrls {
@@ -66,7 +68,7 @@ function Get-ManifestUrls {
             }
         }
     }
-    # checkver 是字符串 "github" 或默认写法时没有可提取的信息，跳过
+    # Skip checkver when it is a string like "github" with no repository URL
     if ($Manifest.checkver -and $Manifest.checkver -isnot [string]) {
         $candidates += @($Manifest.checkver.github)
     }
@@ -83,7 +85,7 @@ function Get-RepoKeys {
     foreach ($url in $Urls) {
         foreach ($match in [regex]::Matches($url, 'github\.com[/:]([^/?#]+)/([^/?#]+)')) {
             $repo = $match.Groups[2].Value -replace '\.git$', ''
-            # 排除 github.com/<owner>/releases 这类非仓库路径
+            # Exclude non-repository paths such as github.com/<owner>/releases
             if ($repo -in @('releases', 'raw', 'blob', 'tree', 'archive')) { continue }
             [void] $keys.Add(('{0}/{1}' -f $match.Groups[1].Value, $repo))
         }
@@ -111,10 +113,10 @@ function Write-Markdown {
 }
 
 if (-not (Test-Path -LiteralPath $OfficialPath -PathType Container)) {
-    throw "找不到官方 bucket 目录：$OfficialPath"
+    throw "Official bucket directory not found: $OfficialPath"
 }
 
-# 官方清单按上游仓库建索引
+# Index official manifests by upstream repository
 $officialIndex = @{}
 foreach ($bucketDir in Get-ChildItem -LiteralPath $OfficialPath -Directory) {
     $manifestDir = Join-Path $bucketDir.FullName 'bucket'
@@ -150,14 +152,14 @@ $duplicates = @($duplicates | Sort-Object { $_.Local.Name })
 $possible = @($possible | Sort-Object { $_.Local.Name })
 
 foreach ($dup in $duplicates) {
-    $level = if ($DryRun) { '待删除' } else { '已删除' }
+    $level = if ($DryRun) { 'DryRun: would remove' } else { 'Removed' }
     Write-Output "[$level] $($dup.Local.Name) $($dup.Local.Version) -> $($dup.Official.Bucket)/$($dup.Official.Name) $($dup.Official.Version)"
 }
 foreach ($item in $possible) {
-    Write-Output "[待确认] $($item.Local.Name) 与 $($item.Official.Bucket)/$($item.Official.Name) 共用上游 $($item.Repo)，名称不同未处理"
+    Write-Output "[Candidate] $($item.Local.Name) shares upstream $($item.Repo) with $($item.Official.Bucket)/$($item.Official.Name); name differs, kept"
 }
 if ($duplicates.Count -eq 0) {
-    Write-Output '未发现重复清单'
+    Write-Output 'No duplicate manifests found'
 }
 
 if (-not $DryRun) {
@@ -167,18 +169,18 @@ if (-not $DryRun) {
 }
 
 $body = [System.Collections.Generic.List[string]]::new()
-$body.Add('## 移除已收录到 Scoop 官方 bucket 的清单')
+$body.Add('## Remove manifests already included in official Scoop buckets')
 $body.Add('')
 if ($duplicates.Count -gt 0) {
-    $body.Add('下列清单与 Scoop 官方 bucket 中的同名清单指向同一个上游产物，属于重复收录，本 PR 将其删除。')
+    $body.Add('The following manifests point to the same upstream repository as same-named manifests in official Scoop buckets and are removed by this PR.')
     $body.Add('')
-    $body.Add('| 清单 | 本仓库版本 | 官方清单 | 官方版本 |')
+    $body.Add('| Manifest | Local version | Official manifest | Official version |')
     $body.Add('| --- | --- | --- | --- |')
     foreach ($dup in $duplicates) {
         $body.Add("| ``$($dup.Local.Name)`` | $($dup.Local.Version) | ``$($dup.Official.Bucket.ToLower())/$($dup.Official.Name)`` | $($dup.Official.Version) |")
     }
     $body.Add('')
-    $body.Add('合并后请改用官方源安装：')
+    $body.Add('After merging, install from the official bucket instead:')
     $body.Add('')
     $body.Add('```pwsh')
     foreach ($dup in $duplicates) {
@@ -187,22 +189,22 @@ if ($duplicates.Count -gt 0) {
     }
     $body.Add('```')
 } else {
-    $body.Add('本次未发现重复清单。')
+    $body.Add('No duplicate manifests were found.')
 }
 if ($possible.Count -gt 0) {
     $body.Add('')
-    $body.Add('### 待确认')
+    $body.Add('### Candidates to review')
     $body.Add('')
-    $body.Add('以下清单与官方清单指向同一个上游仓库，但清单名不同，可能是改名后的重复项，未自动删除：')
+    $body.Add('These manifests share an upstream repository with official manifests but have different names. They may be renamed duplicates and were not removed automatically:')
     $body.Add('')
-    $body.Add('| 本仓库清单 | 官方清单 | 上游仓库 |')
+    $body.Add('| Local manifest | Official manifest | Upstream repository |')
     $body.Add('| --- | --- | --- |')
     foreach ($item in $possible) {
         $body.Add("| ``$($item.Local.Name)`` | ``$($item.Official.Bucket.ToLower())/$($item.Official.Name)`` | ``$($item.Repo)`` |")
     }
 }
 $body.Add('')
-$body.Add('> 本 PR 由 `.github/workflows/duplicates.yml` 定期生成，需要人工确认后才会合并。')
+$body.Add('> Generated periodically by `.github/workflows/duplicates.yml`; review before merging.')
 
 Write-Markdown -Path $BodyFile -Lines $body
 if ($SummaryFile) {
