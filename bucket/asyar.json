@@ -1,16 +1,16 @@
 {
-    "version": "0.1.3-6",
+    "version": "0.1.3-7",
     "description": "A privacy-first launcher and command palette that combines Raycast-style power with Alfred-level speed, offline-first with built-in AI features.",
     "homepage": "https://asyar.org/",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Xoshbin/asyar/releases/download/v0.1.3-6/asyar_windows_x64_portable.zip",
-            "hash": "b8db1523a22be1b9004a196086d9ec8a521f706535e50c96615c4238c8853c47"
+            "url": "https://github.com/Xoshbin/asyar/releases/download/v0.1.3-7/asyar_windows_x64_portable.zip",
+            "hash": "b0c13ff1861665f1dd9ac9684c7250debe8ab27c5809c1743ecff529cd7b79c5"
         },
         "arm64": {
-            "url": "https://github.com/Xoshbin/asyar/releases/download/v0.1.3-6/asyar_windows_arm64_portable.zip",
-            "hash": "21b54be3e9af208539982beb2e82892cd735d0bb82e71cff9996b8aa5ad6d97d"
+            "url": "https://github.com/Xoshbin/asyar/releases/download/v0.1.3-7/asyar_windows_arm64_portable.zip",
+            "hash": "734a3f0b21d322f8e5fe692c029ab255da8b3dd939099584081aa5740af7d04b"
         }
     },
     "bin": "asyar.exe",
